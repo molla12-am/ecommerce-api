@@ -1,0 +1,14 @@
+import express from "express";
+import registrationRouter from "./routes/registration.route.js";
+import postProductRouter from "./routes/post.product.route.js";
+import getProductRouter from "./routes/get.product.route.js";
+import putProductRouter from "./routes/put.product.route.js";
+import deleteProductRouter from "./routes/delete.product.route.js";
+const app = express();
+app.use(express.json());
+app.use("/api/v1/registration", registrationRouter);
+app.use("/api/v1/product", postProductRouter);
+app.use("/api/v1/product", getProductRouter);
+app.use("/api/v1/product", putProductRouter);
+app.use("/api/v1/product", deleteProductRouter);
+export default app;
